@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>هدية من طيف إلى يويو</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- canvas للخلفية المتحركة -->
+  <canvas id="bg"></canvas>
+
+  <!-- شاشة الدخول (واجهة بسيطة: زرين فقط) -->
+  <div id="intro" class="intro">
+    <div class="intro-card">
+      <div class="geos">
+        <!-- SVG أشكال هندسية خفيفة (جمالية) -->
+        <svg class="geo geo-1" viewBox="0 0 100 100"><polygon points="50,6 94,38 76,94 24,94 6,38"/></svg>
+        <svg class="geo geo-2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+        <svg class="geo geo-3" viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="14"/></svg>
+      </div>
+
+      <h1 class="intro-title">🎁 هدية من طيف إلى يويو</h1>
+      <p class="intro-sub">و تشلعين عيون طيف أنتِ </p>
+
+      <div class="intro-buttons">
+        <!-- زر فتح حساب الإنستا -->
+        <button id="btnInstagram" class="btn accent">فتح حساب يويو على إنستغرام</button>
+
+        <!-- زر تشغيل الأغنية (يفتح مودال يوتيوب) -->
+        <button id="btnPlay" class="btn ghost">تشغيل أغنية Die With A Smile</button>
+      </div>
+
+      <div id="enterHint" class="enter-hint" aria-hidden="true">(الحدث الأول يظهر رابط الدخول للموقع)</div>
+    </div>
+  </div>
+
+  <!-- رابط دخول خفيف يظهر بعد تفاعل المستخدم -->
+  <button id="enterSite" class="enter-site" aria-hidden="true">ادخل الموقع</button>
+
+  <!-- مودال الفيديو (يوتيوب) -->
+  <div id="videoModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeVideo" class="modal-close" title="إغلاق">✕</button>
+      <div class="video-wrap">
+        <iframe id="yt" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي للموقع (مخفى حتى الدخول) -->
+  <main id="app" class="app" aria-hidden="true">
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-heart">💗</div>
+        <div class="logo-text">هدية ليويو</div>
+      </div>
+    </header>
+
+    <section class="hero section">
+      <img id="cover" class="cover" src="https://i.imgur.com/2ydYwLv.png" alt="Bubbles">
+      <h2 class="hero-title">إليكِ يا يويو</h2>
+      <p class="hero-sub">من طيف — رسالة صغيرة وأغنية <span class="muted">Die With A Smile</span></p>
+
+      <div class="hero-actions">
+        <button id="startReveal" class="btn accent">ابدئي المفاجأة ✨</button>
+      </div>
+    </section>
+
+    <section class="message section">
+      <div class="card">
+        <h3>رسالتك ليويو</h3>
+        <p id="userMsg" class="user-msg"> هلو يويو سويتلج هذا الموقع هيج لواكة لا أكثر ولا أقل أتمنى تفرحج  </p>
+        <div class="card-actions">
+          <button id="editMsg" class="btn ghost">حرّر الرسالة ✏️</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <small>مصنوع بحب — طيف ❤️</small>
+    </footer>
+  </main>
+
+  <!-- محرر الرسالة (مودال) -->
+  <div id="editorModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeEditor" class="modal-close" title="إغلاق">✕</button>
+      <h3>اكتب الرسالة ليويو</h3>
+      <textarea id="msgInput" rows="6" placeholder="أكتب رسالتك هنا..."></textarea>
+      <div style="text-align:left;margin-top:12px;">
+        <button id="saveMsg" class="btn accent">حفظ</button>
+        <button id="cancelMsg" class="btn ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
